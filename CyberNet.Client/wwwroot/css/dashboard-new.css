@@ -1,0 +1,204 @@
+/* Dashboard Grid Layout - Estrutura Orkut 220px | 1fr | 280px */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr 280px;
+    gap: 20px;
+    padding: 20px;
+    min-height: calc(100vh - 80px);
+    background: #050505;
+}
+
+/* Header com Player */
+.cybernet-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(5, 5, 5, 0.98) 0%, rgba(10, 10, 10, 0.98) 100%);
+    border-bottom: 1px solid #00FFFF;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.header-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+    align-items: center;
+    height: 100%;
+    padding: 0 2rem;
+}
+
+.brand-section .neon-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #FF00FF;
+    text-shadow: 
+        0 0 10px #FF00FF,
+        0 0 20px #FF00FF,
+        0 0 30px #FF00FF;
+    animation: neonPulse 2s ease-in-out infinite;
+}
+
+/* Player Central */
+.player-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cyber-player {
+    background: rgba(16, 16, 16, 0.9);
+    border: 1px solid #00FFFF;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 400px;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.track-info {
+    flex: 1;
+    text-align: center;
+}
+
+.player-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.player-btn {
+    padding: 0.5rem;
+    font-size: 1rem;
+    min-width: 40px;
+}
+
+.play-btn {
+    background: rgba(255, 0, 255, 0.2);
+    border-color: #FF00FF;
+}
+
+.playlist-indicator {
+    font-size: 0.8rem;
+    min-width: 60px;
+    text-align: right;
+}
+
+/* Navbar */
+.nav-section {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.navbar-container {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    color: #00FFFF;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+.nav-link:hover {
+    color: #FF00FF;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+/* Main Content */
+.cybernet-main {
+    margin-top: 80px;
+    padding: 20px;
+}
+
+/* Colunas */
+.col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.col-center {
+    display: flex;
+    flex-direction: column;
+}
+
+.col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Componentes */
+.left-sidebar, .main-feed, .right-widgets {
+    flex: 1;
+}
+
+/* Error Content */
+.error-content {
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .col-left, .col-right {
+        order: 2;
+    }
+    
+    .col-center {
+        order: 1;
+    }
+    
+    .header-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .cyber-player {
+        min-width: 300px;
+    }
+}
+
+@keyframes neonPulse {
+    0%, 100% { 
+        opacity: 0.8;
+        text-shadow: 
+            0 0 10px #FF00FF,
+            0 0 20px #FF00FF,
+            0 0 30px #FF00FF;
+    }
+    50% { 
+        opacity: 1;
+        text-shadow: 
+            0 0 15px #FF00FF,
+            0 0 25px #FF00FF,
+            0 0 35px #FF00FF;
+    }
+}

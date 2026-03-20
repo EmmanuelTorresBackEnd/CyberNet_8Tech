@@ -1,0 +1,45 @@
+﻿@inject NavigationManager NavigationManager
+
+<Router AppAssembly="@typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <p role="alert">Página não encontrada no sistema neural.</p>
+        </LayoutView>
+    </NotFound>
+</Router>
+
+<ErrorBoundary>
+    <ChildContent>
+        <Router AppAssembly="@typeof(Program).Assembly">
+            <Found Context="routeData">
+                <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+                <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+            </Found>
+            <NotFound>
+                <LayoutView Layout="@typeof(MainLayout)">
+                    <p role="alert">Página não encontrada no sistema neural.</p>
+                </LayoutView>
+            </NotFound>
+        </Router>
+    </ChildContent>
+    <ErrorContent>
+        <div class="cyber-box error-boundary">
+            <h3 class="neon-text-magenta">ERRO NEURAL DETECTADO</h3>
+            <p class="neon-text-cyan">O sistema encontrou uma anomalia. Tentando recuperar...</p>
+            <button class="cyber-btn" @onclick="Reload">
+                <span class="neon-text-green">REINICIAR SISTEMA</span>
+            </button>
+        </div>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    private void Reload()
+    {
+        NavigationManager.NavigateTo("/", forceLoad: true);
+    }
+}

@@ -1,0 +1,282 @@
+/* CYBERNET_8TECH - Estética Cyberpunk de Alto Nível */
+
+/* Font Imports */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+/* Reset Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    background: #050505;
+    color: #00FFFF;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Layout Principal */
+.cybernet-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #050505;
+}
+
+/* Navbar Superior Fixa */
+.cybernet-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(5, 5, 5, 0.95) 0%, rgba(10, 10, 10, 0.95) 100%);
+    border-bottom: 1px solid #00FFFF;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar-content {
+    text-align: center;
+}
+
+.neon-title {
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: #FF00FF;
+    text-shadow: 
+        0 0 10px #FF00FF,
+        0 0 20px #FF00FF,
+        0 0 30px #FF00FF,
+        0 0 40px #FF00FF;
+    animation: neonPulse 2s ease-in-out infinite;
+}
+
+/* Conteúdo Principal */
+.cybernet-main {
+    flex: 1;
+    padding-top: 60px;
+    min-height: calc(100vh - 60px);
+}
+
+/* Base para todos os blocos */
+.cyber-box {
+    background: rgba(16, 16, 16, 0.8);
+    border: 1px solid #00FFFF;
+    border-radius: 8px;
+    box-shadow: 0 0 8px #00FFFF;
+    backdrop-filter: blur(4px);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.cyber-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #00FFFF, #FF00FF, #00FF41);
+    animation: scanLine 3s linear infinite;
+}
+
+.cyber-box:hover {
+    border-color: #00FFFF;
+    box-shadow: 
+        0 0 15px rgba(0, 255, 255, 0.8),
+        0 0 25px rgba(0, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Títulos Cyberpunk */
+.cyber-title-2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #FF00FF;
+    text-shadow: 0 0 10px #FF00FF;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.cyber-title-3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #FF00FF;
+    text-shadow: 0 0 8px #FF00FF;
+    margin-bottom: 0.75rem;
+}
+
+/* Inputs Cyberpunk */
+.cyber-input {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid #00FFFF;
+    border-radius: 4px;
+    color: #00FFFF;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.2);
+}
+
+.cyber-input:focus {
+    outline: none;
+    border-color: #FF00FF;
+    box-shadow: 
+        0 0 10px rgba(255, 0, 255, 0.5),
+        inset 0 0 5px rgba(255, 0, 255, 0.1);
+}
+
+.cyber-input::placeholder {
+    color: rgba(0, 255, 255, 0.4);
+    font-style: italic;
+}
+
+/* Botões Cyberpunk */
+.cyber-btn {
+    padding: 0.75rem 1.5rem;
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid #00FFFF;
+    border-radius: 4px;
+    color: #00FFFF;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.2);
+}
+
+.cyber-btn:hover {
+    background: rgba(0, 255, 255, 0.1);
+    border-color: #FF00FF;
+    color: #FF00FF;
+    box-shadow: 
+        0 0 15px rgba(255, 0, 255, 0.5),
+        inset 0 0 5px rgba(255, 0, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Links Cyberpunk */
+.cyber-link {
+    color: #00FFFF;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+.cyber-link:hover {
+    color: #FF00FF;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
+}
+
+/* Textos com cores neon */
+.neon-text-cyan {
+    color: #00FFFF;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
+}
+
+.neon-text-magenta {
+    color: #FF00FF;
+    text-shadow: 0 0 5px rgba(255, 0, 255, 0.8);
+}
+
+.neon-text-green {
+    color: #00FF41;
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.8);
+}
+
+.text-muted {
+    color: rgba(0, 255, 255, 0.6);
+    opacity: 0.7;
+}
+
+/* Animações */
+@keyframes neonPulse {
+    0%, 100% { 
+        opacity: 0.8;
+        text-shadow: 
+            0 0 10px #FF00FF,
+            0 0 20px #FF00FF,
+            0 0 30px #FF00FF,
+            0 0 40px #FF00FF;
+    }
+    50% { 
+        opacity: 1;
+        text-shadow: 
+            0 0 15px #FF00FF,
+            0 0 25px #FF00FF,
+            0 0 35px #FF00FF,
+            0 0 45px #FF00FF;
+    }
+}
+
+@keyframes scanLine {
+    0% { transform: translateX(-100%); opacity: 0; }
+    50% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(10, 10, 10, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00FFFF;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #FF00FF;
+    box-shadow: 0 0 8px rgba(255, 0, 255, 0.6);
+}
+
+/* Loading */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    gap: 2rem;
+}
+
+.cyber-loader {
+    width: 60px;
+    height: 60px;
+    border: 3px solid rgba(0, 255, 255, 0.2);
+    border-top: 3px solid #00FFFF;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

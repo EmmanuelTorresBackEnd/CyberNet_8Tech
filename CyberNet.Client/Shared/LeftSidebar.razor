@@ -1,0 +1,27 @@
+<div class="left-sidebar">
+    <!-- Perfil do Operador -->
+    <div class="cyber-box operator-profile">
+        <div class="profile-avatar">
+            <div class="avatar-circle neon-border-cyan">
+                <span class="neon-text-cyber">U</span>
+            </div>
+            <h3 class="neon-text-magenta">OPERATOR</h3>
+            <p class="text-muted">[@username]</p>
+        </div>
+    </div>
+    
+    <!-- Menu de Navegação -->
+    <div class="cyber-box menu-box">
+        <h4 class="cyber-title-3">NAVEGAÇÃO</h4>
+        <nav class="menu-vertical">
+            <a href="/dashboard" class="nav-item neon-text-green">🏠 Início</a>
+            <a href="/profile" class="nav-item neon-text-green">👤 Perfil</a>
+            <a href="/messages" class="nav-item neon-text-green">📡 Recados</a>
+            <a href="/communities" class="nav-item neon-text-green">🌐 Comunidades</a>
+        </nav>
+    </div>
+</div>
+
+@code {
+    private string username = "operator";
+}

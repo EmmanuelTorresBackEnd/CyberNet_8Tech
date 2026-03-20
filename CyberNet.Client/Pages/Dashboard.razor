@@ -1,0 +1,22 @@
+@page "/dashboard"
+
+<div class="dashboard-grid">
+    <!-- Coluna Esquerda (220px) -->
+    <div class="col-left">
+        <LeftSidebar />
+    </div>
+    
+    <!-- Coluna Central (1fr) -->
+    <div class="col-center">
+        <MainFeed />
+    </div>
+    
+    <!-- Coluna Direita (280px) -->
+    <div class="col-right">
+        <RightWidgets />
+    </div>
+</div>
+
+@code {
+    // Dashboard com layout Orkut 220px | 1fr | 280px
+}

@@ -1,0 +1,397 @@
+/* Login Modal Styles */
+.login-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 5, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.login-modal {
+    background: var(--bg-secondary);
+    border: 2px solid var(--neon-cyan);
+    border-radius: 15px;
+    padding: 3rem;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 
+        0 0 30px rgba(0, 255, 255, 0.3),
+        0 0 60px rgba(0, 255, 255, 0.1),
+        inset 0 0 30px rgba(0, 255, 255, 0.05);
+    animation: slideIn 0.4s ease-out;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.login-header h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 0.5rem;
+    font-family: 'Courier New', monospace;
+    text-shadow: 
+        0 0 10px var(--neon-cyan),
+        0 0 20px var(--neon-cyan),
+        0 0 30px var(--neon-cyan),
+        0 0 40px var(--neon-cyan);
+    animation: pulse 2s ease-in-out infinite;
+    position: relative;
+}
+
+.login-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    animation: scan 3s linear infinite;
+}
+
+.login-header p {
+    font-size: 1rem;
+    opacity: 0.9;
+    text-shadow: 0 0 10px var(--neon-magenta);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeInOut 3s ease-in-out infinite;
+}
+
+.login-body {
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    font-family: 'Courier New', monospace;
+    text-shadow: 
+        0 0 10px currentColor,
+        0 0 20px currentColor,
+        0 0 30px currentColor;
+    color: #00ff41;
+    position: relative;
+    padding-left: 15px;
+}
+
+.form-group label::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    animation: blink 1s infinite;
+}
+
+.form-group label:hover {
+    animation: glitch 0.3s infinite;
+    cursor: pointer;
+}
+
+.cyber-input {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    border: 2px solid #333;
+    border-radius: 4px;
+    color: #00ff41;
+    font-size: 1rem;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-input::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.cyber-input:focus {
+    outline: none;
+    border-color: #00ff41;
+    box-shadow: 
+        0 0 15px rgba(0, 255, 65, 0.5),
+        inset 0 0 10px rgba(0, 255, 65, 0.1),
+        0 0 0 1px rgba(0, 255, 65, 0.3);
+    background: linear-gradient(135deg, #0f0f0f 0%, #2a2a2a 100%);
+    animation: inputGlow 2s ease-in-out infinite;
+}
+
+.cyber-input:focus::before {
+    left: 100%;
+}
+
+.cyber-input::placeholder {
+    color: rgba(0, 255, 65, 0.3);
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.form-actions {
+    margin: 2rem 0;
+}
+
+.cyber-btn-full {
+    width: 100%;
+    padding: 1.2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 2px solid;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.cyber-btn-full::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    transition: left 0.5s ease;
+}
+
+.cyber-btn-full:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px currentColor;
+}
+
+.cyber-btn-full:hover::before {
+    left: 100%;
+}
+
+.btn-cyan.cyber-btn-full {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+}
+
+.btn-cyan.cyber-btn-full:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-primary);
+    box-shadow: 0 0 25px var(--neon-cyan);
+}
+
+.btn-green.cyber-btn-full {
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+}
+
+.btn-green.cyber-btn-full:hover {
+    background: var(--neon-green);
+    color: var(--bg-primary);
+    box-shadow: 0 0 25px var(--neon-green);
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.form-footer p {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+    transition: all 0.3s ease;
+}
+
+.btn-link:hover {
+    text-shadow: 0 0 8px currentColor;
+}
+
+.error-message {
+    background: rgba(255, 0, 255, 0.1);
+    border: 1px solid var(--neon-magenta);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    text-align: center;
+    animation: errorPulse 0.5s ease-out;
+}
+
+.error-message p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 5, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    z-index: 10;
+}
+
+.cyber-loader {
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--surface-dark);
+    border-top: 3px solid var(--neon-cyan);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+.loading-overlay p {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.user-info-fixed {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1000;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes inputGlow {
+    0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 65, 0.5), inset 0 0 10px rgba(0, 255, 65, 0.1), 0 0 0 1px rgba(0, 255, 65, 0.3); }
+    50% { box-shadow: 0 0 25px rgba(0, 255, 65, 0.8), inset 0 0 15px rgba(0, 255, 65, 0.2), 0 0 0 2px rgba(0, 255, 65, 0.5); }
+}
+
+@keyframes scan {
+    0% { transform: translateX(-50%) scaleX(0); opacity: 0; }
+    50% { transform: translateX(-50%) scaleX(1); opacity: 1; }
+    100% { transform: translateX(-50%) scaleX(0); opacity: 0; }
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+}
+
+@keyframes glitch {
+    0%, 100% { text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41, 0 0 30px #00ff41; }
+    25% { text-shadow: -2px 0 #ff0080, 2px 0 #00ffff, 0 0 10px #00ff41, 0 0 20px #00ff41, 0 0 30px #00ff41; }
+    50% { text-shadow: 2px 0 #00ffff, -2px 0 #ff0080, 0 0 10px #00ff41, 0 0 20px #00ff41, 0 0 30px #00ff41; }
+    75% { text-shadow: 0 0 10px #ff0080, 0 0 20px #00ffff, 0 0 30px #00ff41; }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes errorPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .login-modal {
+        padding: 2rem;
+        margin: 1rem;
+        width: calc(100% - 2rem);
+    }
+    
+    .login-header h2 {
+        font-size: 2rem;
+    }
+    
+    .cyber-input {
+        padding: 0.8rem;
+    }
+    
+    .cyber-btn-full {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+    
+    .user-info-fixed {
+        position: fixed;
+        top: auto;
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+    }
+}

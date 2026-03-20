@@ -1,0 +1,44 @@
+@inherits LayoutComponentBase
+@inject IPlayerService PlayerService
+
+<div class="cybernet-layout">
+    <!-- Header com Player -->
+    <header class="cybernet-header">
+        <div class="header-container">
+            <div class="brand-section">
+                <h1 class="neon-title">CYBERNET_8TECH</h1>
+            </div>
+            
+            <!-- Player Central -->
+            <div class="player-section">
+                <CyberPlayer />
+            </div>
+            
+            <div class="nav-section">
+                <Navbar />
+            </div>
+        </div>
+    </header>
+    
+    <!-- Conteúdo Principal com ErrorBoundary -->
+    <main class="cybernet-main">
+        <ErrorBoundary>
+            <ChildContent>
+                @Body
+            </ChildContent>
+            <ErrorContent>
+                <div class="cyber-box error-content">
+                    <h3 class="neon-text-magenta">ERRO DE COMPONENTE</h3>
+                    <p class="neon-text-cyan">O componente falhou, mas o sistema continua operacional.</p>
+                    <button class="cyber-btn" @onclick="() => { /* Tentar recuperar */ }">
+                        <span class="neon-text-green">RECUPERAR</span>
+                    </button>
+                </div>
+            </ErrorContent>
+        </ErrorBoundary>
+    </main>
+</div>
+
+@code {
+    // MainLayout com player persistente e proteção contra erros
+}

@@ -1,0 +1,61 @@
+@inject IRadioService RadioService
+
+<div class="cyber-box cyber-radio">
+    <div class="radio-header">
+        <h3 class="neon-text-magenta">CYBER_RADIO</h3>
+        <div class="radio-controls">
+            <button class="cyber-btn" @onclick="TogglePlayPause">
+                <span class="neon-text-cyan">@(RadioService.IsPlaying ? "⏸ PAUSE" : "▶ PLAY")</span>
+            </button>
+        </div>
+    </div>
+    
+    <div class="radio-track">
+        <p class="neon-text-green">@RadioService.CurrentTrack</p>
+    </div>
+    
+    <div class="radio-playlist">
+        <h4 class="neon-text-magenta">PLAYLIST NEURAL</h4>
+        <div class="playlist-tracks">
+            @foreach (var track in playlist)
+            {
+                <div class="track-item @(track == RadioService.CurrentTrack ? "active" : "")" @onclick="() => SelectTrack(track)">
+                    <span class="neon-text-cyan">@track</span>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<string> playlist = new()
+    {
+        "Chase Atlantic - Holy",
+        "Twenty One Pilots - Stressed Out", 
+        "DPR IAN - Psycho",
+        "Tribo da Periferia - Envenenado"
+    };
+
+    protected override void OnInitialized()
+    {
+        // Set initial track
+        RadioService.SetTrack(playlist.FirstOrDefault() ?? "");
+    }
+
+    private void TogglePlayPause()
+    {
+        if (RadioService.IsPlaying)
+        {
+            RadioService.Pause();
+        }
+        else
+        {
+            RadioService.Play();
+        }
+    }
+
+    private void SelectTrack(string track)
+    {
+        RadioService.SetTrack(track);
+    }
+}

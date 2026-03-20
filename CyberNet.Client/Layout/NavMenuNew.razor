@@ -1,0 +1,54 @@
+@using Microsoft.AspNetCore.Components.Routing
+
+<nav class="navbar">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="navbar-brand">
+                <span class="neon-text-cyan">CyberNet_8Tech</span>
+            </div>
+            
+            <div class="d-flex align-items-center">
+                <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
+                    <span class="neon-text-green">Início</span>
+                </NavLink>
+                <NavLink class="nav-link" href="/identities">
+                    <span class="neon-text-cyan">Identidades</span>
+                </NavLink>
+                <NavLink class="nav-link" href="/neural-links">
+                    <span class="neon-text-magenta">NeuralLinks</span>
+                </NavLink>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .navbar {
+        background: var(--bg-secondary) !important;
+        border-bottom: 1px solid var(--border-dark) !important;
+        backdrop-filter: blur(10px);
+    }
+    
+    .navbar-brand {
+        font-size: 1.5rem !important;
+        font-weight: bold;
+        text-shadow: 0 0 10px var(--neon-cyan);
+    }
+    
+    .nav-link {
+        color: var(--text-secondary) !important;
+        padding: 0.5rem 1rem !important;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    
+    .nav-link:hover {
+        color: var(--neon-cyan) !important;
+        text-shadow: 0 0 5px var(--neon-cyan);
+    }
+    
+    .nav-link.active {
+        color: var(--neon-green) !important;
+        text-shadow: 0 0 8px var(--neon-green);
+    }
+</style>

@@ -1,0 +1,14 @@
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\bin\Debug\net10.0\CyberNet.Migrations.exe
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\bin\Debug\net10.0\CyberNet.Migrations.deps.json
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\bin\Debug\net10.0\CyberNet.Migrations.runtimeconfig.json
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\bin\Debug\net10.0\CyberNet.Migrations.dll
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\bin\Debug\net10.0\CyberNet.Migrations.pdb
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\obj\Debug\net10.0\CyberNet.Migrations.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\obj\Debug\net10.0\CyberNet.Migrations.AssemblyInfoInputs.cache
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\obj\Debug\net10.0\CyberNet.Migrations.AssemblyInfo.cs
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\obj\Debug\net10.0\CyberNet.Migrations.csproj.CoreCompileInputs.cache
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\obj\Debug\net10.0\CyberNet.Migrations.dll
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\obj\Debug\net10.0\refint\CyberNet.Migrations.dll
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\obj\Debug\net10.0\CyberNet.Migrations.pdb
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\obj\Debug\net10.0\CyberNet.Migrations.genruntimeconfig.cache
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Migrations\obj\Debug\net10.0\ref\CyberNet.Migrations.dll

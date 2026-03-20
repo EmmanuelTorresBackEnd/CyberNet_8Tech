@@ -1,0 +1,131 @@
+@import url('./cybernet-main.css');
+@import url('./dashboard-new.css');
+@import url('./login-page.css');
+@import url('./cyberpunk.css');
+@import url('./login.css');
+@import url('./mainlayout.css');
+@import url('./dashboard-orkut.css');
+@import url('./dashboard.css');
+@import url('./profile.css');
+@import url('./inicio.css');
+
+/* Reset para garantir estética Cyberpunk */
+html, body {
+    font-family: 'Share Tech Mono', 'Courier New', monospace !important;
+    background: #050505 !important;
+    color: #00FFFF !important;
+}
+
+h1:focus {
+    outline: none;
+}
+
+a, .btn-link {
+    color: #00FFFF;
+}
+
+.btn-primary {
+    color: #00FFFF;
+    background-color: rgba(0, 255, 255, 0.1);
+    border-color: #00FFFF;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem #00FFFF, 0 0 0 0.25rem rgba(0, 255, 255, 0.3);
+}
+
+.content {
+    padding-top: 1.1rem;
+}
+
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #00FF41;
+}
+
+.invalid {
+    outline: 1px solid #FF00FF;
+}
+
+.validation-message {
+    color: #FF00FF;
+}
+
+#blazor-error-ui {
+    color-scheme: dark only;
+    background: rgba(5, 5, 5, 0.95);
+    border: 1px solid #FF00FF;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+    color: #00FFFF;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+        color: #FF00FF;
+    }
+
+.blazor-error-boundary {
+    background: rgba(5, 5, 5, 0.95);
+    border: 1px solid #FF00FF;
+    color: #00FFFF;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    padding: 1rem 1rem 1rem 3.7rem;
+}
+
+    .blazor-error-boundary::after {
+        content: "Erro neural detectado.";
+    }
+
+.loading-progress {
+    position: absolute;
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    inset: 20vh 0 auto 0;
+    margin: 0 auto 0 auto;
+}
+
+    .loading-progress circle {
+        fill: none;
+        stroke: #00FFFF;
+        stroke-width: 0.6rem;
+        transform-origin: 50% 50%;
+        transform: rotate(-90deg);
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+
+        .loading-progress circle:last-child {
+            stroke: #FF00FF;
+            stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+            transition: stroke-dasharray 0.05s ease-in-out;
+        }
+
+.loading-progress-text {
+    position: absolute;
+    text-align: center;
+    font-weight: bold;
+    inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+    color: #00FFFF;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+    .loading-progress-text:after {
+        content: var(--blazor-load-percentage-text, "CARREGANDO SISTEMA NEURAL...");
+    }
+
+code {
+    color: #FF00FF;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+    color: rgba(0, 255, 255, 0.4);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}

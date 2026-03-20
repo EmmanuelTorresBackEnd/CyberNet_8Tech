@@ -1,0 +1,104 @@
+@inject IRadioService RadioService
+
+<div class="main-feed">
+    <div class="cyber-box feed-container">
+        <h2 class="cyber-title-2">DATA_STREAM</h2>
+        
+        <!-- Área de Postagem -->
+        <div class="transmit-area">
+            <textarea class="cyber-input" placeholder="TRANSMITIR SINAL..." @bind="newPost"></textarea>
+            <button class="cyber-btn" @onclick="TransmitSignal">
+                <span class="neon-text-cyan">TRANSMITIR</span>
+            </button>
+        </div>
+        
+        <!-- Feed de Posts -->
+        <div class="posts-stream">
+            @foreach (var post in posts)
+            {
+                <div class="cyber-box post-item">
+                    <div class="post-header">
+                        <div class="post-avatar neon-border-magenta">
+                            <span class="neon-text-cyber">@post.Author.Substring(0, 1).ToUpper()</span>
+                        </div>
+                        <div class="post-info">
+                            <h4 class="neon-text-magenta">@post.Author</h4>
+                            <span class="text-muted">@post.Timestamp.ToString("HH:mm")</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p class="neon-text-cyan">@post.Content</p>
+                    </div>
+                    <div class="post-actions">
+                        <button class="cyber-btn neon-text-green">⚡ CONECTAR</button>
+                        <button class="cyber-btn neon-text-cyan">📡 PING</button>
+                        <span class="text-muted">@post.Likes conexões</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private string newPost = "";
+    private List<PostDto> posts = new();
+
+    protected override void OnInitialized()
+    {
+        LoadPosts();
+    }
+
+    private void LoadPosts()
+    {
+        posts = new List<PostDto>
+        {
+            new PostDto 
+            { 
+                Id = "1", 
+                Author = "CyberNinja", 
+                Content = "Sistema neural online e operacional!", 
+                Timestamp = DateTime.Now.AddMinutes(-30),
+                Likes = 42,
+                AuthorAvatar = "C"
+            },
+            new PostDto 
+            { 
+                Id = "2", 
+                Author = "NeuralHack", 
+                Content = "Nova conexão estabelecida com nodo principal.", 
+                Timestamp = DateTime.Now.AddMinutes(-25),
+                Likes = 38,
+                AuthorAvatar = "N"
+            },
+            new PostDto 
+            { 
+                Id = "3", 
+                Author = "DataPhantom", 
+                Content = "Protocolo de segurança atualizado v2.1.", 
+                Timestamp = DateTime.Now.AddMinutes(-20),
+                Likes = 56,
+                AuthorAvatar = "D"
+            }
+        };
+    }
+
+    private void TransmitSignal()
+    {
+        if (!string.IsNullOrWhiteSpace(newPost))
+        {
+            var post = new PostDto
+            {
+                Id = Guid.NewGuid().ToString(),
+                Author = "OPERATOR",
+                Content = newPost,
+                Timestamp = DateTime.Now,
+                Likes = 0,
+                AuthorAvatar = "O"
+            };
+            
+            posts.Insert(0, post);
+            newPost = "";
+        }
+    }
+}

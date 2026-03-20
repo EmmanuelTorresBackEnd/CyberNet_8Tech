@@ -1,0 +1,22 @@
+@page "/test"
+
+<div class="cyber-box" style="padding: 2rem; margin: 2rem;">
+    <h1 class="neon-text-magenta">TESTE BLAZOR</h1>
+    <p class="neon-text-cyan">Se você está vendo esta página, o Blazor está funcionando!</p>
+    <button class="cyber-btn" @onclick="Testar">
+        <span class="neon-text-green">TESTAR BOTÃO</span>
+    </button>
+    @if (mensagem != "")
+    {
+        <p class="neon-text-green">@mensagem</p>
+    }
+</div>
+
+@code {
+    private string mensagem = "";
+
+    private void Testar()
+    {
+        mensagem = "Botão clicado em " + DateTime.Now.ToString("HH:mm:ss");
+    }
+}

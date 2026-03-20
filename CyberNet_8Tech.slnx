@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="CyberNet.API/CyberNet.API.csproj" />
+  <Project Path="CyberNet.Application/CyberNet.Application.csproj" />
+  <Project Path="CyberNet.Client/CyberNet.Client.csproj" />
+  <Project Path="CyberNet.Domain/CyberNet.Domain.csproj" />
+  <Project Path="CyberNet.Infrastructure/CyberNet.Infrastructure.csproj" />
+  <Project Path="CyberNet.Migrations/CyberNet.Migrations.csproj" />
+</Solution>

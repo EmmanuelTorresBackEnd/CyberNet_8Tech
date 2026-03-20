@@ -1,0 +1,11 @@
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\bin\Debug\net10.0\CyberNet.Domain.deps.json
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\bin\Debug\net10.0\CyberNet.Domain.dll
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\bin\Debug\net10.0\CyberNet.Domain.pdb
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\obj\Debug\net10.0\CyberNet.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\obj\Debug\net10.0\CyberNet.Domain.AssemblyInfoInputs.cache
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\obj\Debug\net10.0\CyberNet.Domain.AssemblyInfo.cs
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\obj\Debug\net10.0\CyberNet.Domain.csproj.CoreCompileInputs.cache
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\obj\Debug\net10.0\CyberNet.Domain.dll
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\obj\Debug\net10.0\refint\CyberNet.Domain.dll
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\obj\Debug\net10.0\CyberNet.Domain.pdb
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Domain\obj\Debug\net10.0\ref\CyberNet.Domain.dll

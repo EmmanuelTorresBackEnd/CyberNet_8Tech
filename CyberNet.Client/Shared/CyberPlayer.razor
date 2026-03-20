@@ -1,0 +1,63 @@
+@inject IPlayerService PlayerService
+
+<div class="cyber-player">
+    <div class="player-info">
+        <div class="track-info">
+            <span class="neon-text-cyan">@PlayerService.CurrentTrack</span>
+        </div>
+        
+        <div class="player-controls">
+            <button class="cyber-btn player-btn" @onclick="PlayerService.PreviousTrack">
+                <span class="neon-text-green">⏮</span>
+            </button>
+            
+            <button class="cyber-btn player-btn play-btn" @onclick="TogglePlayPause">
+                <span class="neon-text-cyan">@(PlayerService.IsPlaying ? "⏸" : "▶")</span>
+            </button>
+            
+            <button class="cyber-btn player-btn" @onclick="PlayerService.NextTrack">
+                <span class="neon-text-green">⏭</span>
+            </button>
+        </div>
+        
+        <div class="playlist-indicator">
+            <span class="text-muted">@(PlayerService.CurrentTrackIndex + 1)/@PlayerService.Playlist.Count</span>
+        </div>
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        PlayerService.PlayStateChanged += OnPlayStateChanged;
+        PlayerService.TrackChanged += OnTrackChanged;
+    }
+
+    private void TogglePlayPause()
+    {
+        if (PlayerService.IsPlaying)
+        {
+            PlayerService.Pause();
+        }
+        else
+        {
+            PlayerService.Play();
+        }
+    }
+
+    private void OnPlayStateChanged(bool isPlaying)
+    {
+        StateHasChanged();
+    }
+
+    private void OnTrackChanged(string track)
+    {
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        PlayerService.PlayStateChanged -= OnPlayStateChanged;
+        PlayerService.TrackChanged -= OnTrackChanged;
+    }
+}

@@ -1,0 +1,88 @@
+<div class="right-widgets">
+    <!-- Conexões Ativas -->
+    <div class="cyber-box connections-box">
+        <h3 class="cyber-title-3">CONEXÕES ATIVAS</h3>
+        <div class="connections-list">
+            @foreach (var connection in activeConnections)
+            {
+                <div class="connection-item">
+                    <div class="connection-avatar neon-border-green">
+                        <span class="neon-text-cyber">@connection.Username.Substring(0, 1).ToUpper()</span>
+                    </div>
+                    <div class="connection-info">
+                        <p class="neon-text-green">@connection.Username</p>
+                        <span class="status-dot online"></span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Operadores Online -->
+    <div class="cyber-box operators-box">
+        <h3 class="cyber-title-3">OPERADORES ONLINE</h3>
+        <div class="operators-list">
+            @foreach (var op in onlineOperators)
+            {
+                <div class="operator-item">
+                    <div class="operator-avatar neon-border-cyan">
+                        <span class="neon-text-cyber">@op.DisplayName.Substring(0, 1).ToUpper()</span>
+                    </div>
+                    <div class="operator-info">
+                        <p class="neon-text-magenta">@op.DisplayName</p>
+                        <span class="text-muted">@op.Role</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Status do Sistema -->
+    <div class="cyber-box system-status">
+        <h3 class="cyber-title-3">STATUS NEURAL</h3>
+        <div class="status-metrics">
+            <div class="metric">
+                <span class="neon-text-green">@activeConnectionsCount</span>
+                <p class="text-muted">CONEXÕES</p>
+            </div>
+            <div class="metric">
+                <span class="neon-text-cyan">@postsToday</span>
+                <p class="text-muted">POSTS HOJE</p>
+            </div>
+            <div class="metric">
+                <span class="neon-text-magenta">@systemUptime</span>
+                <p class="text-muted">UPTIME</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<OperatorDto> activeConnections = new();
+    private List<OperatorDto> onlineOperators = new();
+    private int activeConnectionsCount = 127;
+    private int postsToday = 89;
+    private string systemUptime = "24:17:32";
+
+    protected override void OnInitialized()
+    {
+        LoadConnections();
+        LoadOperators();
+    }
+
+    private void LoadConnections()
+    {
+        activeConnections = new List<OperatorDto>
+        {
+            new OperatorDto { Id = "1", Username = "TechMaster", DisplayName = "TechMaster", Avatar = "T", Status = "online", Role = "admin", JoinedAt = DateTime.Now.AddDays(-30), Connections = 42 },
+            new OperatorDto { Id = "2", Username = "CodeWarrior", DisplayName = "CodeWarrior", Avatar = "C", Status = "online", Role = "user", JoinedAt = DateTime.Now.AddDays(-15), Connections = 28 },
+            new OperatorDto { Id = "3", Username = "SystemAdmin", DisplayName = "SystemAdmin", Avatar = "S", Status = "online", Role = "admin", JoinedAt = DateTime.Now.AddDays(-60), Connections = 67 },
+            new OperatorDto { Id = "4", Username = "SecurityExpert", DisplayName = "SecurityExpert", Avatar = "S", Status = "online", Role = "moderator", JoinedAt = DateTime.Now.AddDays(-45), Connections = 35 }
+        };
+    }
+
+    private void LoadOperators()
+    {
+        onlineOperators = activeConnections.Take(3).ToList();
+    }
+}
