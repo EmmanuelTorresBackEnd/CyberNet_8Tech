@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using CyberNet.Application.DTOs;
 
 namespace CyberNet.Application.Interfaces

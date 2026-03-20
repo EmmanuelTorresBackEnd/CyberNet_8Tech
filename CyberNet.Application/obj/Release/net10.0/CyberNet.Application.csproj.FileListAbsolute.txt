@@ -1,0 +1,16 @@
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\bin\Release\net10.0\CyberNet.Application.deps.json
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\bin\Release\net10.0\CyberNet.Application.dll
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\bin\Release\net10.0\CyberNet.Application.pdb
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\bin\Release\net10.0\CyberNet.Domain.dll
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\bin\Release\net10.0\CyberNet.Domain.pdb
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\CyberNet.Application.csproj.AssemblyReference.cache
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\CyberNet.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\CyberNet.Application.AssemblyInfoInputs.cache
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\CyberNet.Application.AssemblyInfo.cs
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\CyberNet.Application.csproj.CoreCompileInputs.cache
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\CyberNet.Application.sourcelink.json
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\CyberNet.EC1299E3.Up2Date
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\CyberNet.Application.dll
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\refint\CyberNet.Application.dll
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\CyberNet.Application.pdb
+D:\PROJETOS\RedeSocial8Tech\CyberNet.Application\obj\Release\net10.0\ref\CyberNet.Application.dll

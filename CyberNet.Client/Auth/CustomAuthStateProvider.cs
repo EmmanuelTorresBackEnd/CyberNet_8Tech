@@ -1,5 +1,6 @@
-using Microsoft.AspNetCore.Components.Authorization;
 using System.Security.Claims;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Components.Authorization;
 using CyberNet.Application.Interfaces;
 
 namespace CyberNet.Client.Auth
@@ -11,28 +12,18 @@ namespace CyberNet.Client.Auth
         public CustomAuthStateProvider(IIdentityService identityService)
         {
             _identityService = identityService;
-            _identityService.AuthenticationChanged += OnAuthenticationChanged;
-        }
-
-        private void OnAuthenticationChanged(bool isAuthenticated)
-        {
-            NotifyAuthenticationStateChanged(GetAuthenticationStateAsync());
         }
 
         public override Task<AuthenticationState> GetAuthenticationStateAsync()
         {
-            if (_identityService.IsAuthenticated)
+            var identity = new ClaimsIdentity(new[]
             {
-                var claims = new[]
-                {
-                    new Claim(ClaimTypes.Name, _identityService.CurrentUsername ?? ""),
-                    new Claim(ClaimTypes.NameIdentifier, _identityService.CurrentUserId ?? "")
-                };
-                var identity = new ClaimsIdentity(claims, "custom");
-                return Task.FromResult(new AuthenticationState(new ClaimsPrincipal(identity)));
-            }
+                new Claim(ClaimTypes.Name, "OPERATOR"),
+                new Claim(ClaimTypes.Role, "User")
+            }, "CustomAuth");
 
-            return Task.FromResult(new AuthenticationState(new ClaimsPrincipal()));
+            var user = new ClaimsPrincipal(identity);
+            return Task.FromResult(new AuthenticationState(user));
         }
     }
 }

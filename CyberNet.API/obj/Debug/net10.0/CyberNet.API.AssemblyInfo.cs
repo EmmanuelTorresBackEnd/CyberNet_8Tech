@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CyberNet.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+84c01f3b149ab98951648d1d26272b70c506008f")]
 [assembly: System.Reflection.AssemblyProductAttribute("CyberNet.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CyberNet.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
