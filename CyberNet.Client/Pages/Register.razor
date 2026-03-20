@@ -1,0 +1,111 @@
+@page "/register"
+@inject NavigationManager NavManager
+@inject IIdentityService IdentityService
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h1 class="neon-text-cyan">NOVA IDENTIDADE</h1>
+            <p class="neon-text-magenta">Crie sua presença na rede neural</p>
+        </div>
+
+        <div class="login-form">
+            <div class="form-group">
+                <label class="neon-text-green">[USERNAME_NEURAL]</label>
+                <input type="text" class="cyber-input" @bind="username" 
+                       placeholder="ESCOLHA_USERNAME..." />
+            </div>
+
+            <div class="form-group">
+                <label class="neon-text-green">[EMAIL_NEURAL]</label>
+                <input type="email" class="cyber-input" @bind="email" 
+                       placeholder="INSERT_EMAIL..." />
+            </div>
+
+            <div class="form-group">
+                <label class="neon-text-green">[ACCESS_CODE]</label>
+                <input type="password" class="cyber-input" @bind="password" 
+                       placeholder="CREATE_PASSWORD..." />
+            </div>
+
+            <div class="form-group">
+                <label class="neon-text-green">[CONFIRM_CODE]</label>
+                <input type="password" class="cyber-input" @bind="confirmPassword" 
+                       placeholder="CONFIRM_PASSWORD..." />
+            </div>
+
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-error">
+                    <span class="neon-text-magenta">⚠ @errorMessage</span>
+                </div>
+            }
+
+            <div class="form-actions">
+                <button class="btn btn-cyan cyber-btn-full" @onclick="CriarIdentidade">
+                    <span class="neon-text">CRIAR IDENTIDADE</span>
+                </button>
+            </div>
+
+            <div class="form-footer">
+                <p class="text-muted">Já possui identidade? 
+                    <button class="btn-link neon-text-cyan" @onclick="VoltarLogin">
+                        Acesse aqui
+                    </button>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string username = "";
+    private string email = "";
+    private string password = "";
+    private string confirmPassword = "";
+    private string errorMessage = "";
+
+    private async Task CriarIdentidade()
+    {
+        errorMessage = "";
+        
+        // Validações
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) || 
+            string.IsNullOrWhiteSpace(password))
+        {
+            errorMessage = "Preencha todos os campos obrigatórios.";
+            return;
+        }
+
+        if (password != confirmPassword)
+        {
+            errorMessage = "Os códigos de acesso não coincidem.";
+            return;
+        }
+
+        if (password.Length < 6)
+        {
+            errorMessage = "O código de acesso deve ter pelo menos 6 caracteres.";
+            return;
+        }
+
+        try
+        {
+            // Simulação de criação com delay para async
+            await Task.Delay(1);
+            // TODO: Integrar com backend real
+            // var result = await IdentityService.RegisterAsync(username, email, password);
+            
+            NavManager.NavigateTo("/dashboard");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erro neural: {ex.Message}";
+        }
+    }
+
+    private void VoltarLogin()
+    {
+        NavManager.NavigateTo("/");
+    }
+}
