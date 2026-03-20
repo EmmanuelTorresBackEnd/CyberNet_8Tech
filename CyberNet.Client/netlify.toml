@@ -1,0 +1,8 @@
+[build]
+  publish = "bin/Debug/net10.0/wwwroot"
+  command = "dotnet build"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
